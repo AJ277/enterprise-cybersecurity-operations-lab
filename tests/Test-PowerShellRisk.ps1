@@ -4,11 +4,11 @@
 $ErrorActionPreference = "Stop"
 
 $TestCases = @(
-    @{ Indicators = "Execution policy bypass"; Expected = 20; Severity = "Low" }
-    @{ Indicators = "Encoded PowerShell command"; Expected = 30; Severity = "Low" }
-    @{ Indicators = "Dynamic command execution"; Expected = 40; Severity = "Medium" }
-    @{ Indicators = "Encoded PowerShell command; Execution policy bypass"; Expected = 50; Severity = "Medium" }
-    @{ Indicators = "Encoded PowerShell command; Hidden PowerShell window; Dynamic command execution"; Expected = 100; Severity = "High" }
+    @{ Indicators = "Execution policy bypass"; Expected = 20; Severity = "Low"; ExpectedAttack = "T1059.001" }
+    @{ Indicators = "Encoded PowerShell command"; Expected = 30; Severity = "Low"; ExpectedAttack = "T1059.001; T1027.010" }
+    @{ Indicators = "Dynamic command execution"; Expected = 40; Severity = "Medium"; ExpectedAttack = "T1059.001" }
+    @{ Indicators = "Encoded PowerShell command; Execution policy bypass"; Expected = 50; Severity = "Medium"; ExpectedAttack = "T1059.001; T1027.010"
+    @{ Indicators = "Encoded PowerShell command; Hidden PowerShell window; Dynamic command execution"; Expected = 100; Severity = "High"; ExpectedAttack = "T1059.001; T1027.010"
 )
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
@@ -48,7 +48,9 @@ for ($i = 0; $i -lt $TestCases.Count; $i++) {
 
     if (
         [int]$Actual.RiskScore -eq $Expected.Expected -and
-        $Actual.Severity -eq $Expected.Severity
+        $Actual.Severity -eq $Expected.Severity -and
+        $Actual.ATTACKTechniqueIDs -eq $Expected.ExpectedAttack -and
+        $Actual.ATTACKMappingStatus -eq "Candidate - requires analyst validation"
     ) {
         Write-Host "PASS: Test $($i + 1)"
         $Passed++

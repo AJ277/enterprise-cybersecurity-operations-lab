@@ -61,6 +61,38 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCDashboa
 
 **Note:** The dataset is entirely synthetic. Risk scores and ATT&CK mappings are illustrative and do not represent confirmed security incidents.
 
+## SOC Alert Triage and Incident Response — Investigation 017
+
+Developed SOC alert-triage and incident-response playbooks for investigating suspicious security activity within an isolated enterprise cybersecurity laboratory.
+
+**Playbook scenarios:**
+- Suspicious PowerShell execution using Sysmon Event ID 1 and PowerShell Event ID 4104.
+- Privileged Active Directory group membership changes using Windows Security Events 4728 and 4732.
+- Microsoft Defender threat detection and remediation using Events 1116 and 1117.
+
+**SOC investigation capabilities:**
+- Alert validation and initial triage.
+- Security event correlation and context enrichment.
+- Risk assessment and severity prioritization.
+- Evidence collection and integrity documentation.
+- Analyst disposition and escalation decisions.
+- Case documentation and incident closure.
+
+### Case Study — SOC-017A: Encoded PowerShell Execution
+
+Documented an authorized encoded PowerShell execution previously detected during the lab exercises.
+
+The case demonstrates how an analyst reviews command-line indicators, verifies activity against authorized testing, and distinguishes suspicious behavior from a confirmed security incident.
+
+**Case outcome:** Authorized laboratory activity; no escalation required.
+
+### Documentation
+
+- [SOC Alert Triage and Incident Response Playbooks](documentation/Investigation017-SOC-Alert-Triage-Playbook.md)
+- [SOC-017A Encoded PowerShell Case Report](documentation/Investigation017A-EncodedPowerShell-CaseReport.md)
+
+All case studies are educational. No unauthorized security compromise is claimed.
+
 ## Security Monitoring Capabilities
 
 ### Active Directory Security Monitoring

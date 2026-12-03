@@ -10,8 +10,6 @@ $ErrorActionPreference = "Stop"
 
 $Findings = Import-Csv -Path $InputFile
 
-$Findings = Import-Csv -Path $InputFile
-
 $Results = foreach ($Finding in $Findings) {
 
     $Score = 0
@@ -46,7 +44,15 @@ $Results = foreach ($Finding in $Findings) {
         "Informational"
     }
 
+    # ATT&CK mappings describe potential behavior, not confirmed malicious activity.
+    $TechniqueIds = @("T1059.001")
+    if ($Indicators -match 'Encoded PowerShell command') {
+        $TechniqueIds += "T1027.010"
+    }
+
     [PSCustomObject]@{
+        ATTACKTechniqueIDs = $TechniqueIds -join "; "
+        ATTACKMappingStatus = "Candidate - requires analyst validation"
         TimeCreated = $Finding.TimeCreated
         Computer = $Finding.Computer
         User = $Finding.User

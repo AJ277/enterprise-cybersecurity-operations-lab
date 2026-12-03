@@ -136,6 +136,22 @@ The published examples use synthetic or sanitized data.
 
 [Investigation 015 — SOC PowerShell Triage and Response Playbook](documentation/Investigation015-SOC-Triage-Playbook.md) documents an analyst workflow from an initial Sysmon alert through evidence analysis, candidate ATT&CK mapping, escalation, evidence preservation, and case closure. Its worked example is an **authorized lab test, not a confirmed attack**.
 
+## Investigation 016 — Offline SOC Dashboard
+
+The repository includes a PowerShell-generated HTML dashboard built from **eight synthetic training records**. It displays alert counts, severity distribution, candidate MITRE ATT&CK mappings, and a recent-findings table without exposing real domain-controller logs.
+
+- [Dashboard generator](dashboard/New-SOCDashboard.ps1)
+- [Synthetic sample dataset](sample-results/Synthetic-SOC-Findings.csv)
+- [Dashboard walkthrough](documentation/Investigation016-SOC-Dashboard.md)
+- [Automated dashboard regression test](tests/Test-SOCDashboard.ps1)
+
+Generate locally from the repository root:
+
+~~~powershell
+powershell.exe -NoProfile -File ".\dashboard\New-SOCDashboard.ps1"
+Start-Process (Join-Path $env:TEMP 'Investigation016-SOC-Dashboard.html')
+~~~
+
 ## Project Limitations
 
 This is an isolated lab environment rather than a production security operations center.

@@ -22,3 +22,8 @@ jobs:
         shell: powershell
         run: |
           & .\tests\Test-PowerShellRisk.ps1
+
+      - name: Generate and validate synthetic SOC dashboard
+        shell: powershell
+        run: |
+          & .\tests\Test-SOCDashboard.ps1

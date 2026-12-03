@@ -73,6 +73,12 @@ Assigns illustrative risk scores to detected PowerShell indicators and categoriz
 
 The scoring model is designed for laboratory demonstration and has not been validated against production threat datasets.
 
+## MITRE ATT&CK Candidate Mappings
+
+The PowerShell detection and scoring CSV reports include candidate ATT&CK technique IDs and an analyst-validation status. PowerShell activity is mapped to **T1059.001**; encoded-command behavior additionally suggests **T1027.010**, subject to examination of decoded content and context. These are investigation leads, not confirmed adversary techniques.
+
+See [ATT&CK mapping rationale and limitations](documentation/MITRE-ATTACK-Mappings.md). Automated tests also validate the candidate IDs without changing the original risk scores.
+
 ## Automated Testing
 
 The `tests` folder contains `Test-PowerShellRisk.ps1`, which generates synthetic security findings and validates the risk-scoring logic.

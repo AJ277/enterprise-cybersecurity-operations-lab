@@ -51,7 +51,15 @@ $Findings = @(
         }
 
         if ($Indicators.Count -gt 0) {
+            # Candidate ATT&CK mappings; an indicator alone is not proof of an attack.
+            $TechniqueIds = @("T1059.001")
+            if ($Indicators -contains "Encoded PowerShell command") {
+                $TechniqueIds += "T1027.010"
+            }
+
             [PSCustomObject]@{
+                ATTACKTechniqueIDs = $TechniqueIds -join "; "
+                ATTACKMappingStatus = "Candidate - requires analyst validation"
                 TimeCreated = $Event.TimeCreated
                 Computer = $Event.MachineName
                 User = $Fields["User"]

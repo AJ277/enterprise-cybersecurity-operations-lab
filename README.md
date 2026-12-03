@@ -1,0 +1,145 @@
+# Enterprise Cybersecurity Operations & Detection Engineering Lab
+
+## Project Overview
+
+This project demonstrates hands-on cybersecurity operations, Windows security monitoring, Active Directory auditing, endpoint threat detection, PowerShell automation, and security-event correlation in an isolated enterprise laboratory.
+
+The environment uses Windows Server 2025, Active Directory Domain Services, Microsoft Defender Antivirus, Microsoft Sysmon, and PowerShell Script Block Logging.
+
+The project includes reusable detection scripts, risk-based scoring, automated test scenarios, and documented security investigations.
+
+## Lab Environment
+
+| Component | Technology |
+|---|---|
+| Virtualization | VMware Workstation |
+| Operating System | Windows Server 2025 |
+| Identity Management | Active Directory Domain Services |
+| DNS | Windows Server DNS |
+| Endpoint Protection | Microsoft Defender Antivirus |
+| Endpoint Telemetry | Microsoft Sysmon |
+| Script Monitoring | PowerShell Script Block Logging |
+| Security Analysis | Windows Event Viewer and PowerShell |
+| Automation | PowerShell |
+| Network | Isolated VMware host-only environment |
+
+## Security Monitoring Capabilities
+
+### Active Directory Security Monitoring
+
+Configured advanced Windows audit policies to monitor account creation, account changes, security group membership modifications, and privileged group activity.
+
+Key Windows Security events include:
+
+- 4720 — User account created
+- 4728 — Member added to a security-enabled global group
+- 4738 — User account changed
+
+### Microsoft Defender Threat Detection
+
+Validated endpoint protection using the harmless EICAR antivirus test file.
+
+Confirmed Defender malware detection and quarantine through Events 1116 and 1117.
+
+Investigated security intelligence update failures and performed an offline update using a Microsoft-signed package.
+
+### Sysmon Process Monitoring
+
+Deployed Sysmon and verified Event ID 1 process-creation telemetry.
+
+Investigated executable paths, command-line arguments, parent-child process relationships, process identifiers, and execution accounts.
+
+### PowerShell Script Block Logging
+
+Configured PowerShell Script Block Logging and verified Event ID 4104.
+
+Combined script-block evidence with Sysmon process-creation telemetry during controlled security investigations.
+
+## Detection Engineering
+
+The `detections` folder contains the following PowerShell scripts:
+
+**Detect-SuspiciousPowerShell.ps1**
+
+Analyzes Sysmon process events for PowerShell execution indicators, including encoded commands, execution-policy bypasses, hidden windows, and dynamic command execution.
+
+**Correlate-SecurityEvents.ps1**
+
+Correlates Sysmon Event ID 1 and PowerShell Event ID 4104 using process identifiers, host identity, and event timing. The initial version focuses on a controlled Defender service-check scenario.
+
+**Score-PowerShellRisk.ps1**
+
+Assigns illustrative risk scores to detected PowerShell indicators and categorizes events by severity.
+
+The scoring model is designed for laboratory demonstration and has not been validated against production threat datasets.
+
+## Automated Testing
+
+The `tests` folder contains `Test-PowerShellRisk.ps1`, which generates synthetic security findings and validates the risk-scoring logic.
+
+**Verified results:**
+
+- Five automated test scenarios passed
+- Zero failed tests
+- Multiple-indicator synthetic test scored 80 — High
+- No malicious commands required for scoring validation
+
+## Security Investigations
+
+The lab includes 14 numbered investigations and exercises covering:
+
+- Active Directory account auditing
+- Security group and privileged-access monitoring
+- Defender update failure investigation
+- Antivirus detection and remediation validation
+- Sysmon process creation monitoring
+- PowerShell command-line detection
+- Script Block Logging
+- Security-event correlation
+- Automated PowerShell detection and reporting
+- Risk-based detection scoring
+- Synthetic test validation
+
+Detailed findings are documented in `documentation/SOC-Detection-Engineering-Report.md`.
+
+## Repository Structure
+
+```text
+enterprise-cybersecurity-operations-lab/
+├── detections/
+│   ├── Correlate-SecurityEvents.ps1
+│   ├── Detect-SuspiciousPowerShell.ps1
+│   └── Score-PowerShellRisk.ps1
+├── tests/
+│   └── Test-PowerShellRisk.ps1
+├── documentation/
+│   └── SOC-Detection-Engineering-Report.md
+├── sample-results/
+└── README.md
+```
+
+## Security and Privacy
+
+This repository is intended for educational and defensive cybersecurity purposes.
+
+Raw Windows event logs, credential material, real security evidence, and unreviewed system information are excluded from public distribution.
+
+The published examples use synthetic or sanitized data.
+
+## Project Limitations
+
+This is an isolated lab environment rather than a production security operations center.
+
+The detection rules demonstrate observable technical indicators but do not independently establish malicious intent.
+
+Risk scoring is illustrative, and broader test coverage would be needed before production deployment.
+
+Several scripts contain lab-specific Windows paths and are intended to be adapted before use in another environment.
+
+## Future Development
+
+Potential enhancements include centralized SIEM ingestion, detection tuning, expanded automated testing, MITRE ATT&CK mappings, and structured incident response playbooks.
+
+## Skills Demonstrated
+
+Active Directory Security · Windows Server Hardening · Sysmon · Microsoft Defender · PowerShell · Windows Event Logs · Threat Detection · Security Event Correlation · Incident Investigation · Detection Engineering · Security Automation · Evidence Integrity

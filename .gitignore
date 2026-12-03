@@ -1,0 +1,42 @@
+
+# Enterprise Cybersecurity Operations Lab
+# Exclude private security evidence and local files
+
+# Raw Windows event logs
+*.evtx
+*.etl
+*.dmp
+
+# Credentials and secrets
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*
+
+# Local configuration
+*.local.json
+*.local.ps1
+secrets/
+private/
+evidence/
+
+# Generated investigation output
+Investigation*.csv
+Investigation*.json
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+*.zip
+*.iso
+
+# PowerShell editor backups
+*~
+*.ps1.bak
+
+# Windows system files
+Thumbs.db
+Desktop.ini

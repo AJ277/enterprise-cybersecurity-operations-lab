@@ -23,6 +23,44 @@ The project includes reusable detection scripts, risk-based scoring, automated t
 | Automation | PowerShell |
 | Network | Isolated VMware host-only environment |
 
+## SOC Security Monitoring Dashboard — Investigation 016
+
+Developed an offline HTML dashboard using PowerShell to summarize synthetic security findings.
+
+**Dashboard capabilities:**
+- Displays total findings and severity distribution.
+- Identifies findings requiring analyst review.
+- Summarizes candidate MITRE ATT&CK technique identifiers.
+- Displays individual security findings in an HTML table.
+- Generates reports without external scripts or dependencies.
+
+**Validated synthetic dataset:**
+- 8 total findings
+- 2 High-severity findings
+- 3 Medium-severity findings
+- 3 Low-severity findings
+- 3 findings requiring analyst review
+
+**Automated testing:** All six dashboard validation checks passed.
+
+### Generate the Dashboard
+
+From the repository root, run:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\dashboard\New-SOCDashboard.ps1"
+```
+
+The HTML report is saved to the Windows temporary directory.
+
+### Run Dashboard Tests
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCDashboard.ps1"
+```
+
+**Note:** The dataset is entirely synthetic. Risk scores and ATT&CK mappings are illustrative and do not represent confirmed security incidents.
+
 ## Security Monitoring Capabilities
 
 ### Active Directory Security Monitoring

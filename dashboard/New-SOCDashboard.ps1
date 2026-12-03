@@ -2,10 +2,14 @@
 # Reads only the CSV passed with -InputFile; no network or event-log collection.
 [CmdletBinding()]
 param(
-    [string]$InputFile = (Join-Path (Split-Path -Parent $PSScriptRoot) 'sample-results\Synthetic-SOC-Findings.csv'),
+    [string]$InputFile,
     [string]$OutputFile = (Join-Path $env:TEMP 'Investigation016-SOC-Dashboard.html')
 )
 
+if ([string]::IsNullOrWhiteSpace($InputFile)) {
+    $ProjectRoot = Split-Path -Parent $PSScriptRoot
+    $InputFile = Join-Path $ProjectRoot 'sample-results\Synthetic-SOC-Findings.csv'
+}
 $ErrorActionPreference = 'Stop'
 
 if (-not (Test-Path -LiteralPath $InputFile -PathType Leaf)) {
@@ -87,9 +91,9 @@ th{color:#acc5e9;font-weight:650}td{color:#e1e9f8} .scroll{overflow-x:auto}
 <div class="tag">Enterprise Cybersecurity Operations Lab / Investigation 016</div>
 <h1>SOC Security Monitoring Dashboard</h1>
 <p>Offline HTML summary of a provided CSV dataset. Risk scores are illustrative, and ATT&amp;CK IDs represent candidate techniques.</p>
-<div class="notice"><strong>SYNTHETIC TRAINING DATA</strong> — This published example is not a live SOC feed, does not contain genuine alerts or domain-controller evidence, and must not be interpreted as confirmed incidents.</div>
-'@)
-
+<div class="notice"><strong>SYNTHETIC TRAINING DATA</strong> - This published example is not a live SOC feed, does not contain genuine alerts or domain-controller evidence, and must not be interpreted as confirmed incidents.</div>
+'@
+)
 [void]$sb.AppendLine('<section class="cards">')
 $cards = @(
     @('Total findings',"$total"),

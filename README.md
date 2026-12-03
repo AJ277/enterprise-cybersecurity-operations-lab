@@ -132,6 +132,10 @@ Raw Windows event logs, credential material, real security evidence, and unrevie
 
 The published examples use synthetic or sanitized data.
 
+## SOC Incident Triage and Response Playbook
+
+[Investigation 015 — SOC PowerShell Triage and Response Playbook](documentation/Investigation015-SOC-Triage-Playbook.md) documents an analyst workflow from an initial Sysmon alert through evidence analysis, candidate ATT&CK mapping, escalation, evidence preservation, and case closure. Its worked example is an **authorized lab test, not a confirmed attack**.
+
 ## Project Limitations
 
 This is an isolated lab environment rather than a production security operations center.

@@ -1,401 +1,162 @@
 # Enterprise Cybersecurity Operations & Detection Engineering Lab
 
-## Project Overview
+**Windows security monitoring · Detection engineering · SOC triage · PowerShell automation · Offline SOC dashboards**
 
-This project demonstrates hands-on cybersecurity operations, Windows security monitoring, Active Directory auditing, endpoint threat detection, PowerShell automation, and security-event correlation in an isolated enterprise laboratory.
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%2F%207-276DC3?logo=powershell&logoColor=white)](https://learn.microsoft.com/powershell/) ![Training environment](https://img.shields.io/badge/Environment-Isolated%20lab-32445c) ![Data classification](https://img.shields.io/badge/Data-Synthetic%20%2F%20sanitized-8b5c37)
 
-The environment uses Windows Server 2025, Active Directory Domain Services, Microsoft Defender Antivirus, Microsoft Sysmon, and PowerShell Script Block Logging.
+> **Portfolio project—not a live SOC.** The published findings, case statuses, and lifecycle performance metrics are **synthetic training data**. Controlled Windows lab exercises are labeled as authorized activity. Detection scores and ATT&CK mappings are illustrative and **do not establish a confirmed attack**.
 
-The project includes reusable detection scripts, risk-based scoring, automated test scenarios, and documented security investigations.
+## At a glance
 
-## Lab Environment
+This hands-on cybersecurity portfolio demonstrates the transition from **Windows security telemetry** to **detections**, **analyst decisions**, **case management**, and **management reporting**. I configured monitoring in an isolated Windows Server environment, developed PowerShell detection and reporting scripts, validated controlled scenarios, and built an integrated offline SOC dashboard.
 
-| Component | Technology |
-|---|---|
-| Virtualization | VMware Workstation |
-| Operating System | Windows Server 2025 |
-| Identity Management | Active Directory Domain Services |
-| DNS | Windows Server DNS |
-| Endpoint Protection | Microsoft Defender Antivirus |
-| Endpoint Telemetry | Microsoft Sysmon |
-| Script Monitoring | PowerShell Script Block Logging |
-| Security Analysis | Windows Event Viewer and PowerShell |
-| Automation | PowerShell |
-| Network | Isolated VMware host-only environment |
+| Demonstrated result | Validated example |
+|---|---:|
+| Synthetic SOC cases | **8** |
+| Open / closed | **5 / 3** |
+| High severity / requires review | **2 / 3** |
+| Simulated mean time to acknowledge (MTTA) | **10 min** (6 acknowledged cases) |
+| Simulated mean time to resolve (MTTR) | **40 min** (3 resolved cases) |
+| Investigation 020 integration checks | **15 passed** |
 
-## SOC Security Monitoring Dashboard — Investigation 016
+[**View dashboard source**](dashboard/New-IntegratedSOCDashboard.ps1) · [**Review SOC case playbooks**](documentation/Investigation017-SOC-Alert-Triage-Playbook.md) · [**Review tests**](tests/Test-IntegratedSOCDashboard.ps1) · [**Download the project presentation**](portfolio/Enterprise_Cybersecurity_Operations_Lab_Portfolio.pptx)
 
-Developed an offline HTML dashboard using PowerShell to summarize synthetic security findings.
+## Integrated SOC dashboard — Investigation 020
 
-**Dashboard capabilities:**
-- Displays total findings and severity distribution.
-- Identifies findings requiring analyst review.
-- Summarizes candidate MITRE ATT&CK technique identifiers.
-- Displays individual security findings in an HTML table.
-- Generates reports without external scripts or dependencies.
+The integrated dashboard is generated locally as a standalone HTML file. It consolidates the **case queue from Investigation 018**, **simulated lifecycle metrics from Investigation 019**, and the **synthetic findings originally used for Investigation 016**.
 
-**Validated synthetic dataset:**
-- 8 total findings
-- 2 High-severity findings
-- 3 Medium-severity findings
-- 3 Low-severity findings
-- 3 findings requiring analyst review
+![Integrated offline SOC dashboard showing case summary and simulated lifecycle metrics](portfolio/screenshots/integrated-soc-overview.png)
 
-**Automated testing:** All six dashboard validation checks passed.
+<details>
+<summary><strong>View the case queue, investigation details, and search examples</strong></summary>
 
-### Generate the Dashboard
+### Case queue
+![Eight synthetic SOC cases with severity, priority, status and review indicators](portfolio/screenshots/soc-case-queue.png)
 
-From the repository root, run:
+### Expandable case details
+![Expandable synthetic case investigation records](portfolio/screenshots/soc-case-details.png)
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\dashboard\New-SOCDashboard.ps1"
+### Case search
+![Search for SOC-018-005 returns one synthetic record](portfolio/screenshots/soc-case-search.png)
+
+</details>
+
+**Capabilities:** local search, status/severity/review filters, expandable case context, ATT&CK candidate references, summary cards, severity distribution, and MTTA/MTTR with sample sizes. The HTML generator encodes imported text and needs no external scripts or web server.
+
+## Architecture and data flow
+
+```mermaid
+flowchart TD
+  A[Isolated Windows lab] --> B[Security telemetry]
+  B --> C[Detection and correlation scripts]
+  C --> D[Illustrative risk scoring and analyst review]
+  E[Synthetic findings CSV] --> F[018: Case generator]
+  F --> G[Case queue CSV and case reports]
+  H[Synthetic lifecycle CSV] --> I[019: Metrics reporter]
+  G --> I
+  E --> J[020: Integrated HTML dashboard]
+  G --> J
+  I --> J
+  J --> K[Offline browser review]
 ```
 
-The HTML report is saved to the Windows temporary directory.
+**Important distinction:** The published eight-case dashboard uses synthetic CSV data; it is **not** a live pipeline consuming the Windows lab's event logs. The detection investigations are separate controlled exercises.
 
-### Run Dashboard Tests
+### Lab environment
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCDashboard.ps1"
-```
-
-**Note:** The dataset is entirely synthetic. Risk scores and ATT&CK mappings are illustrative and do not represent confirmed security incidents.
-
-## SOC Alert Triage and Incident Response — Investigation 017
-
-Developed SOC alert-triage and incident-response playbooks for investigating suspicious security activity within an isolated enterprise cybersecurity laboratory.
-
-**Playbook scenarios:**
-- Suspicious PowerShell execution using Sysmon Event ID 1 and PowerShell Event ID 4104.
-- Privileged Active Directory group membership changes using Windows Security Events 4728 and 4732.
-- Microsoft Defender threat detection and remediation using Events 1116 and 1117.
-
-**SOC investigation capabilities:**
-- Alert validation and initial triage.
-- Security event correlation and context enrichment.
-- Risk assessment and severity prioritization.
-- Evidence collection and integrity documentation.
-- Analyst disposition and escalation decisions.
-- Case documentation and incident closure.
-
-### Case Study — SOC-017A: Encoded PowerShell Execution
-
-Documented an authorized encoded PowerShell execution previously detected during the lab exercises.
-
-The case demonstrates how an analyst reviews command-line indicators, verifies activity against authorized testing, and distinguishes suspicious behavior from a confirmed security incident.
-
-**Case outcome:** Authorized laboratory activity; no escalation required.
-
-### Documentation
-
-- [SOC Alert Triage and Incident Response Playbooks](documentation/Investigation017-SOC-Alert-Triage-Playbook.md)
-- [SOC-017A Encoded PowerShell Case Report](documentation/Investigation017A-EncodedPowerShell-CaseReport.md)
-
-All case studies are educational. No unauthorized security compromise is claimed.
-
-## Automated SOC Alert Triage and Case Management — Investigation 018
-
-Developed a PowerShell-based SOC case-management automation tool that converts synthetic security findings into structured investigation records.
-
-### Key Capabilities
-
-- Imports synthetic security findings from CSV.
-- Generates deterministic SOC case identifiers.
-- Assigns investigation priorities based on severity.
-- Preserves analyst-review requirements from the source data.
-- Generates individual Markdown investigation records.
-- Exports a consolidated SOC case queue.
-- Supports repeatable execution and automated validation.
-
-### Validated Results
-
-| Metric | Result |
+| Layer | Tools / technologies |
 |---|---|
-| Synthetic findings processed | 8 |
-| High-severity findings | 2 |
-| Medium-severity findings | 3 |
-| Low-severity findings | 3 |
-| Cases requiring analyst review | 3 |
-| Automated validation checks | 9 |
+| Virtualization | VMware Workstation, isolated host-only network |
+| Identity and OS | Windows Server 2025, Active Directory Domain Services, Windows DNS |
+| Windows audit telemetry | Security Event Logs: e.g., 4720, 4728, 4738 |
+| Endpoint security | Microsoft Defender Antivirus; harmless EICAR validation |
+| Process and script telemetry | Sysmon Event ID 1; PowerShell Script Block Logging Event ID 4104 |
+| Investigation and automation | PowerShell, Event Viewer, CSV-based reporting, SHA-256 integrity references |
+| Presentation | Offline HTML, CSS, JavaScript; editable PowerPoint |
 
-### Generate SOC Cases
+## Featured investigations
+
+| Investigation | What it demonstrates | Evidence / source |
+|---|---|---|
+| 008–014 | Encoded PowerShell detection, script logging, event correlation, risk scoring and test harness | [Detection engineering report](documentation/SOC-Detection-Engineering-Report.md) |
+| 015 | SOC PowerShell triage and response procedure | [Triage playbook](documentation/Investigation015-SOC-Triage-Playbook.md) |
+| 016 | Offline monitoring dashboard using synthetic findings | [Dashboard generator](dashboard/New-SOCDashboard.ps1) · [Tests](tests/Test-SOCDashboard.ps1) |
+| 017 / 017A | Alert triage playbooks and authorized PowerShell case analysis | [Playbooks](documentation/Investigation017-SOC-Alert-Triage-Playbook.md) · [Case report](documentation/Investigation017A-EncodedPowerShell-CaseReport.md) |
+| 018 | Deterministic case IDs, severity priorities, review flags, case queue and Markdown reports | [Generator](triage/New-SOCCases.ps1) · [Tests](tests/Test-SOCCases.ps1) |
+| 019 | Open/closed counts, workload, synthetic MTTA and MTTR, timestamp validation | [Metrics generator](reporting/New-SOCMetricsReport.ps1) · [Tests](tests/Test-SOCMetrics.ps1) |
+| 020 | Unified offline SOC interface with case search, filters and input validation | [Dashboard generator](dashboard/New-IntegratedSOCDashboard.ps1) · [15 integration checks](tests/Test-IntegratedSOCDashboard.ps1) |
+
+Earlier exercises also cover Active Directory account changes, privileged-group monitoring, Defender detections, and endpoint investigation. For the complete early-phase writeup, see the [SOC Detection Engineering Report](documentation/SOC-Detection-Engineering-Report.md).
+
+## Lab Architecture
+
+The diagram below illustrates the isolated Windows Server 2025 environment, security telemetry sources, PowerShell detection pipeline, automated case management, and offline SOC reporting workflow.
+
+![Enterprise SOC Lab Architecture](portfolio/diagrams/enterprise-soc-architecture.png)
+
+## Quick start — reproduce the synthetic SOC dashboard
+
+**Prerequisites:** Windows with Windows PowerShell 5.1 or PowerShell 7; cloned repository; local browser. This workflow reads **synthetic local CSV files** and does not need access to the lab domain controller.
 
 From the repository root:
 
 ```powershell
+# 1. Generate the eight-case synthetic queue and case notes
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\triage\New-SOCCases.ps1"
-```
 
-### Run Automated Tests
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCCases.ps1"
-```
-
-### Project Files
-
-- [SOC Case Generator](triage/New-SOCCases.ps1)
-- [Automated SOC Case Tests](tests/Test-SOCCases.ps1)
-- [Investigation 018 Documentation](documentation/Investigation018-Automated-SOC-Case-Management.md)
-
-**Security note:** All findings are synthetic. Generated records are training artifacts and do not represent confirmed incidents. No raw domain-controller evidence or private forensic records are published.
-
-## SOC Incident Response Metrics and Reporting — Investigation 019
-
-Developed a PowerShell-based SOC reporting tool that calculates operational metrics from synthetic incident case records and lifecycle timestamps.
-
-### Reporting Capabilities
-
-- Calculates total, open, and closed case counts.
-- Summarizes severity and priority distributions.
-- Measures analyst-review workload.
-- Calculates Mean Time to Acknowledge (MTTA).
-- Calculates Mean Time to Resolve (MTTR).
-- Excludes unresolved cases from MTTR calculations.
-- Validates timestamps and rejects inconsistent lifecycle data.
-- Generates Markdown management reports and CSV summaries.
-
-### Validated Results
-
-| Metric | Result |
-|---|---|
-| Synthetic cases analyzed | 8 |
-| Open cases | 5 |
-| Closed cases | 3 |
-| Cases requiring analyst review | 3 |
-| Mean Time to Acknowledge (MTTA) | 10 minutes (6 cases) |
-| Mean Time to Resolve (MTTR) | 40 minutes (3 cases) |
-| Automated validation checks | 10 passed |
-
-### Generate the SOC Metrics Report
-
-First, generate the SOC case queue:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\triage\New-SOCCases.ps1"
-```
-
-Then generate the metrics report:
-
-```powershell
+# 2. Join the case queue to the synthetic lifecycle data; produce MTTA/MTTR reports
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\reporting\New-SOCMetricsReport.ps1"
-```
 
-### Run Automated Tests
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCMetrics.ps1"
-```
-
-### Project Files
-
-- [SOC Metrics Reporting Script](reporting/New-SOCMetricsReport.ps1)
-- [SOC Metrics Automated Tests](tests/Test-SOCMetrics.ps1)
-- [Synthetic Case Lifecycle Dataset](sample-results/Synthetic-SOC-Case-Lifecycle.csv)
-- [Investigation 019 Documentation](documentation/Investigation019-SOC-Metrics-and-Reporting.md)
-
-**Security note:** All lifecycle records and performance metrics are synthetic training data. Reported MTTA and MTTR values do not represent actual production SOC response performance.
-
-## Integrated SOC Operations Dashboard — Investigation 020
-
-Developed an integrated, offline SOC operations dashboard combining security monitoring, automated case management, and incident-response performance reporting.
-
-### Dashboard Capabilities
-
-- Displays consolidated SOC case-management and operational metrics.
-- Provides interactive case search and local filtering controls.
-- Displays case severity, priority, status, and analyst-review requirements.
-- Provides expandable investigation records with supporting synthetic metadata.
-- Integrates MTTA and MTTR with their sample sizes.
-- Validates data consistency across case-management and reporting outputs.
-- Operates entirely offline without external scripts or network dependencies.
-- HTML-encodes untrusted source data to reduce injection risks.
-
-### Validated Results
-
-| Metric | Result |
-|---|---|
-| Synthetic cases | 8 |
-| Open / closed cases | 5 / 3 |
-| High-severity findings | 2 |
-| Analyst-review cases | 3 |
-| MTTA | 10 minutes (6 cases) |
-| MTTR | 40 minutes (3 cases) |
-| Automated integration checks | 15 passed |
-
-### Generate the Integrated Dashboard
-
-From the repository root, run these commands in order:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\triage\New-SOCCases.ps1"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\reporting\New-SOCMetricsReport.ps1"
+# 3. Produce the integrated offline dashboard
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\dashboard\New-IntegratedSOCDashboard.ps1"
-```
 
-Open the generated HTML dashboard:
-
-```powershell
+# 4. Open the generated report
 Start-Process (Join-Path $env:TEMP 'Investigation020-Integrated-SOC-Dashboard.html')
 ```
 
-### Run Automated Tests
+Generated output is written under the local Windows `%TEMP%` directory; the repository intentionally does not ship private event logs or environment-specific evidence.
+
+### Run validation checks
 
 ```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-PowerShellRisk.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCDashboard.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCCases.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCMetrics.ps1"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-IntegratedSOCDashboard.ps1"
 ```
 
-### Project Files
+The individual suites were previously validated with **5, 6, 9, 10, and 15 passing checks**, respectively. This does not establish real-world detection accuracy or production suitability. The test scripts should be re-run after modifications.
 
-- [Integrated SOC Dashboard Generator](dashboard/New-IntegratedSOCDashboard.ps1)
-- [Integration Tests](tests/Test-IntegratedSOCDashboard.ps1)
-- [Investigation 020 Documentation](documentation/Investigation020-Integrated-SOC-Operations-Dashboard.md)
+## Repository map
 
-**Security note:** This project uses synthetic training data. The dashboard is not connected to a live SOC, and the lifecycle metrics do not represent actual incident-response performance.
+| Directory | Contents |
+|---|---|
+| [`detections/`](detections/) | Sysmon/PowerShell detection, event correlation, illustrative risk scoring |
+| [`triage/`](triage/) | Case generation from synthetic findings |
+| [`reporting/`](reporting/) | Lifecycle metrics and management reports |
+| [`dashboard/`](dashboard/) | Offline monitoring and integrated SOC HTML generators |
+| [`tests/`](tests/) | Script regression and integration validation |
+| [`sample-results/`](sample-results/) | Explicitly synthetic finding and lifecycle CSV datasets |
+| [`documentation/`](documentation/) | Investigation reports, playbooks, methodology, and limitations |
+| [`portfolio/screenshots/`](portfolio/screenshots/) | Dashboard screenshots for this portfolio overview |
+| [`portfolio/`](portfolio/) | Downloadable project presentation |
 
-## Security Monitoring Capabilities
+## Key technical decisions and lessons
 
-### Active Directory Security Monitoring
+- **Detection is not attribution.** Encoded PowerShell, policy bypass arguments, and privileged changes require authorization and context checks before case escalation.
+- **Case data must join cleanly.** The dashboard maps case IDs to lifecycle records and finding IDs to synthetic source findings, rejecting inconsistent inputs rather than inventing values.
+- **Performance metrics need denominators.** Missing acknowledgements are excluded from MTTA; unresolved cases are excluded from MTTR.
+- **Validation belongs in the workflow.** Synthetic fixtures verify expected counts, reproducibility, HTML escaping, and malformed-data rejection.
+- **Public evidence should be safe.** Real log exports, credentials, and host-specific evidence are not included. ATT&CK IDs are **candidate mappings**, not confirmed attacker behavior.
 
-Configured advanced Windows audit policies to monitor account creation, account changes, security group membership modifications, and privileged group activity.
+## Limitations and next improvements
 
-Key Windows Security events include:
+This is a controlled learning environment, **not a deployed production SOC or SIEM**. The sample case lifecycle is synthetic; MTTA/MTTR are demonstrations, not SLA achievements. Scoring rules have not been benchmarked for false-positive rates, recall, or resilience against real attack data. Some early detection scripts remain scenario-specific. Planned improvements include clearer case-to-source traceability, stronger tests of filtering interactions, cross-version PowerShell CI, and labeled detection-quality evaluations.
 
-- 4720 — User account created
-- 4728 — Member added to a security-enabled global group
-- 4738 — User account changed
+## Contact and project links
 
-### Microsoft Defender Threat Detection
+- **GitHub project:** https://github.com/AJ277/enterprise-cybersecurity-operations-lab
+- **Presentation:** [Enterprise Cybersecurity Operations Lab — Portfolio Slides](portfolio/Enterprise_Cybersecurity_Operations_Lab_Portfolio.pptx)
 
-Validated endpoint protection using the harmless EICAR antivirus test file.
-
-Confirmed Defender malware detection and quarantine through Events 1116 and 1117.
-
-Investigated security intelligence update failures and performed an offline update using a Microsoft-signed package.
-
-### Sysmon Process Monitoring
-
-Deployed Sysmon and verified Event ID 1 process-creation telemetry.
-
-Investigated executable paths, command-line arguments, parent-child process relationships, process identifiers, and execution accounts.
-
-### PowerShell Script Block Logging
-
-Configured PowerShell Script Block Logging and verified Event ID 4104.
-
-Combined script-block evidence with Sysmon process-creation telemetry during controlled security investigations.
-
-## Detection Engineering
-
-The `detections` folder contains the following PowerShell scripts:
-
-**Detect-SuspiciousPowerShell.ps1**
-
-Analyzes Sysmon process events for PowerShell execution indicators, including encoded commands, execution-policy bypasses, hidden windows, and dynamic command execution.
-
-**Correlate-SecurityEvents.ps1**
-
-Correlates Sysmon Event ID 1 and PowerShell Event ID 4104 using process identifiers, host identity, and event timing. The initial version focuses on a controlled Defender service-check scenario.
-
-**Score-PowerShellRisk.ps1**
-
-Assigns illustrative risk scores to detected PowerShell indicators and categorizes events by severity.
-
-The scoring model is designed for laboratory demonstration and has not been validated against production threat datasets.
-
-## MITRE ATT&CK Candidate Mappings
-
-The PowerShell detection and scoring CSV reports include candidate ATT&CK technique IDs and an analyst-validation status. PowerShell activity is mapped to **T1059.001**; encoded-command behavior additionally suggests **T1027.010**, subject to examination of decoded content and context. These are investigation leads, not confirmed adversary techniques.
-
-See [ATT&CK mapping rationale and limitations](documentation/MITRE-ATTACK-Mappings.md). Automated tests also validate the candidate IDs without changing the original risk scores.
-
-## Automated Testing
-
-The `tests` folder contains `Test-PowerShellRisk.ps1`, which generates synthetic security findings and validates the risk-scoring logic.
-
-**Verified results:**
-
-- Five automated test scenarios passed
-- Zero failed tests
-- Multiple-indicator synthetic test scored 80 — High
-- No malicious commands required for scoring validation
-
-## Security Investigations
-
-The lab includes 14 numbered investigations and exercises covering:
-
-- Active Directory account auditing
-- Security group and privileged-access monitoring
-- Defender update failure investigation
-- Antivirus detection and remediation validation
-- Sysmon process creation monitoring
-- PowerShell command-line detection
-- Script Block Logging
-- Security-event correlation
-- Automated PowerShell detection and reporting
-- Risk-based detection scoring
-- Synthetic test validation
-
-Detailed findings are documented in `documentation/SOC-Detection-Engineering-Report.md`.
-
-## Repository Structure
-
-```text
-enterprise-cybersecurity-operations-lab/
-├── detections/
-│   ├── Correlate-SecurityEvents.ps1
-│   ├── Detect-SuspiciousPowerShell.ps1
-│   └── Score-PowerShellRisk.ps1
-├── tests/
-│   └── Test-PowerShellRisk.ps1
-├── documentation/
-│   └── SOC-Detection-Engineering-Report.md
-├── sample-results/
-└── README.md
-```
-
-## Security and Privacy
-
-This repository is intended for educational and defensive cybersecurity purposes.
-
-Raw Windows event logs, credential material, real security evidence, and unreviewed system information are excluded from public distribution.
-
-The published examples use synthetic or sanitized data.
-
-## SOC Incident Triage and Response Playbook
-
-[Investigation 015 — SOC PowerShell Triage and Response Playbook](documentation/Investigation015-SOC-Triage-Playbook.md) documents an analyst workflow from an initial Sysmon alert through evidence analysis, candidate ATT&CK mapping, escalation, evidence preservation, and case closure. Its worked example is an **authorized lab test, not a confirmed attack**.
-
-## Investigation 016 — Offline SOC Dashboard
-
-The repository includes a PowerShell-generated HTML dashboard built from **eight synthetic training records**. It displays alert counts, severity distribution, candidate MITRE ATT&CK mappings, and a recent-findings table without exposing real domain-controller logs.
-
-- [Dashboard generator](dashboard/New-SOCDashboard.ps1)
-- [Synthetic sample dataset](sample-results/Synthetic-SOC-Findings.csv)
-- [Dashboard walkthrough](documentation/Investigation016-SOC-Dashboard.md)
-- [Automated dashboard regression test](tests/Test-SOCDashboard.ps1)
-
-Generate locally from the repository root:
-
-~~~powershell
-powershell.exe -NoProfile -File ".\dashboard\New-SOCDashboard.ps1"
-Start-Process (Join-Path $env:TEMP 'Investigation016-SOC-Dashboard.html')
-~~~
-
-## Project Limitations
-
-This is an isolated lab environment rather than a production security operations center.
-
-The detection rules demonstrate observable technical indicators but do not independently establish malicious intent.
-
-Risk scoring is illustrative, and broader test coverage would be needed before production deployment.
-
-Several scripts contain lab-specific Windows paths and are intended to be adapted before use in another environment.
-
-## Future Development
-
-Potential enhancements include centralized SIEM ingestion, detection tuning, expanded automated testing, MITRE ATT&CK mappings, and structured incident response playbooks.
-
-## Skills Demonstrated
-
-Active Directory Security · Windows Server Hardening · Sysmon · Microsoft Defender · PowerShell · Windows Event Logs · Threat Detection · Security Event Correlation · Incident Investigation · Detection Engineering · Security Automation · Evidence Integrity
+*Defensive cybersecurity education. No claims of real compromise, production monitoring, or independently verified adversary attribution.*

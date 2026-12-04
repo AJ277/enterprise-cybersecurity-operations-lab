@@ -196,6 +196,63 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCMetrics
 
 **Security note:** All lifecycle records and performance metrics are synthetic training data. Reported MTTA and MTTR values do not represent actual production SOC response performance.
 
+## Integrated SOC Operations Dashboard — Investigation 020
+
+Developed an integrated, offline SOC operations dashboard combining security monitoring, automated case management, and incident-response performance reporting.
+
+### Dashboard Capabilities
+
+- Displays consolidated SOC case-management and operational metrics.
+- Provides interactive case search and local filtering controls.
+- Displays case severity, priority, status, and analyst-review requirements.
+- Provides expandable investigation records with supporting synthetic metadata.
+- Integrates MTTA and MTTR with their sample sizes.
+- Validates data consistency across case-management and reporting outputs.
+- Operates entirely offline without external scripts or network dependencies.
+- HTML-encodes untrusted source data to reduce injection risks.
+
+### Validated Results
+
+| Metric | Result |
+|---|---|
+| Synthetic cases | 8 |
+| Open / closed cases | 5 / 3 |
+| High-severity findings | 2 |
+| Analyst-review cases | 3 |
+| MTTA | 10 minutes (6 cases) |
+| MTTR | 40 minutes (3 cases) |
+| Automated integration checks | 15 passed |
+
+### Generate the Integrated Dashboard
+
+From the repository root, run these commands in order:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\triage\New-SOCCases.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\reporting\New-SOCMetricsReport.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\dashboard\New-IntegratedSOCDashboard.ps1"
+```
+
+Open the generated HTML dashboard:
+
+```powershell
+Start-Process (Join-Path $env:TEMP 'Investigation020-Integrated-SOC-Dashboard.html')
+```
+
+### Run Automated Tests
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-IntegratedSOCDashboard.ps1"
+```
+
+### Project Files
+
+- [Integrated SOC Dashboard Generator](dashboard/New-IntegratedSOCDashboard.ps1)
+- [Integration Tests](tests/Test-IntegratedSOCDashboard.ps1)
+- [Investigation 020 Documentation](documentation/Investigation020-Integrated-SOC-Operations-Dashboard.md)
+
+**Security note:** This project uses synthetic training data. The dashboard is not connected to a live SOC, and the lifecycle metrics do not represent actual incident-response performance.
+
 ## Security Monitoring Capabilities
 
 ### Active Directory Security Monitoring

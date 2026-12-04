@@ -93,6 +93,53 @@ The case demonstrates how an analyst reviews command-line indicators, verifies a
 
 All case studies are educational. No unauthorized security compromise is claimed.
 
+## Automated SOC Alert Triage and Case Management — Investigation 018
+
+Developed a PowerShell-based SOC case-management automation tool that converts synthetic security findings into structured investigation records.
+
+### Key Capabilities
+
+- Imports synthetic security findings from CSV.
+- Generates deterministic SOC case identifiers.
+- Assigns investigation priorities based on severity.
+- Preserves analyst-review requirements from the source data.
+- Generates individual Markdown investigation records.
+- Exports a consolidated SOC case queue.
+- Supports repeatable execution and automated validation.
+
+### Validated Results
+
+| Metric | Result |
+|---|---|
+| Synthetic findings processed | 8 |
+| High-severity findings | 2 |
+| Medium-severity findings | 3 |
+| Low-severity findings | 3 |
+| Cases requiring analyst review | 3 |
+| Automated validation checks | 9 |
+
+### Generate SOC Cases
+
+From the repository root:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\triage\New-SOCCases.ps1"
+```
+
+### Run Automated Tests
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCCases.ps1"
+```
+
+### Project Files
+
+- [SOC Case Generator](triage/New-SOCCases.ps1)
+- [Automated SOC Case Tests](tests/Test-SOCCases.ps1)
+- [Investigation 018 Documentation](documentation/Investigation018-Automated-SOC-Case-Management.md)
+
+**Security note:** All findings are synthetic. Generated records are training artifacts and do not represent confirmed incidents. No raw domain-controller evidence or private forensic records are published.
+
 ## Security Monitoring Capabilities
 
 ### Active Directory Security Monitoring

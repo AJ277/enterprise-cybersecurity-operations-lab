@@ -140,6 +140,62 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCCases.p
 
 **Security note:** All findings are synthetic. Generated records are training artifacts and do not represent confirmed incidents. No raw domain-controller evidence or private forensic records are published.
 
+## SOC Incident Response Metrics and Reporting — Investigation 019
+
+Developed a PowerShell-based SOC reporting tool that calculates operational metrics from synthetic incident case records and lifecycle timestamps.
+
+### Reporting Capabilities
+
+- Calculates total, open, and closed case counts.
+- Summarizes severity and priority distributions.
+- Measures analyst-review workload.
+- Calculates Mean Time to Acknowledge (MTTA).
+- Calculates Mean Time to Resolve (MTTR).
+- Excludes unresolved cases from MTTR calculations.
+- Validates timestamps and rejects inconsistent lifecycle data.
+- Generates Markdown management reports and CSV summaries.
+
+### Validated Results
+
+| Metric | Result |
+|---|---|
+| Synthetic cases analyzed | 8 |
+| Open cases | 5 |
+| Closed cases | 3 |
+| Cases requiring analyst review | 3 |
+| Mean Time to Acknowledge (MTTA) | 10 minutes (6 cases) |
+| Mean Time to Resolve (MTTR) | 40 minutes (3 cases) |
+| Automated validation checks | 10 passed |
+
+### Generate the SOC Metrics Report
+
+First, generate the SOC case queue:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\triage\New-SOCCases.ps1"
+```
+
+Then generate the metrics report:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\reporting\New-SOCMetricsReport.ps1"
+```
+
+### Run Automated Tests
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tests\Test-SOCMetrics.ps1"
+```
+
+### Project Files
+
+- [SOC Metrics Reporting Script](reporting/New-SOCMetricsReport.ps1)
+- [SOC Metrics Automated Tests](tests/Test-SOCMetrics.ps1)
+- [Synthetic Case Lifecycle Dataset](sample-results/Synthetic-SOC-Case-Lifecycle.csv)
+- [Investigation 019 Documentation](documentation/Investigation019-SOC-Metrics-and-Reporting.md)
+
+**Security note:** All lifecycle records and performance metrics are synthetic training data. Reported MTTA and MTTR values do not represent actual production SOC response performance.
+
 ## Security Monitoring Capabilities
 
 ### Active Directory Security Monitoring

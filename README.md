@@ -76,6 +76,20 @@ flowchart TD
 | Investigation and automation | PowerShell, Event Viewer, CSV-based reporting, SHA-256 integrity references |
 | Presentation | Offline HTML, CSS, JavaScript; editable PowerPoint |
 
+## Featured investigations
+
+| Investigation | What it demonstrates | Evidence / source |
+|---|---|---|
+| 008–014 | Encoded PowerShell detection, script logging, event correlation, risk scoring and test harness | [Detection engineering report](documentation/SOC-Detection-Engineering-Report.md) |
+| 015 | SOC PowerShell triage and response procedure | [Triage playbook](documentation/Investigation015-SOC-Triage-Playbook.md) |
+| 016 | Offline monitoring dashboard using synthetic findings | [Dashboard generator](dashboard/New-SOCDashboard.ps1) · [Tests](tests/Test-SOCDashboard.ps1) |
+| 017 / 017A | Alert triage playbooks and authorized PowerShell case analysis | [Playbooks](documentation/Investigation017-SOC-Alert-Triage-Playbook.md) · [Case report](documentation/Investigation017A-EncodedPowerShell-CaseReport.md) |
+| 018 | Deterministic case IDs, severity priorities, review flags, case queue and Markdown reports | [Generator](triage/New-SOCCases.ps1) · [Tests](tests/Test-SOCCases.ps1) |
+| 019 | Open/closed counts, workload, synthetic MTTA and MTTR, timestamp validation | [Metrics generator](reporting/New-SOCMetricsReport.ps1) · [Tests](tests/Test-SOCMetrics.ps1) |
+| 020 | Unified offline SOC interface with case search, filters and input validation | [Dashboard generator](dashboard/New-IntegratedSOCDashboard.ps1) · [15 integration checks](tests/Test-IntegratedSOCDashboard.ps1) |
+
+Earlier exercises also cover Active Directory account changes, privileged-group monitoring, Defender detections, and endpoint investigation. For the complete early-phase writeup, see the [SOC Detection Engineering Report](documentation/SOC-Detection-Engineering-Report.md).
+
 ## Complete Investigation Index
 
 The following 21 reports document hands-on Windows security monitoring, defensive detection engineering, authorized lab validation, and synthetic SOC operations.
@@ -110,20 +124,6 @@ The following 21 reports document hands-on Windows security monitoring, defensiv
 - [018 — Automated SOC Case Management](documentation/Investigation018-Automated-SOC-Case-Management.md)
 - [019 — SOC Metrics and Reporting](documentation/Investigation019-SOC-Metrics-and-Reporting.md)
 - [020 — Integrated SOC Operations Dashboard](documentation/Investigation020-Integrated-SOC-Operations-Dashboard.md)
-
-## Featured investigations
-
-| Investigation | What it demonstrates | Evidence / source |
-|---|---|---|
-| 008–014 | Encoded PowerShell detection, script logging, event correlation, risk scoring and test harness | [Detection engineering report](documentation/SOC-Detection-Engineering-Report.md) |
-| 015 | SOC PowerShell triage and response procedure | [Triage playbook](documentation/Investigation015-SOC-Triage-Playbook.md) |
-| 016 | Offline monitoring dashboard using synthetic findings | [Dashboard generator](dashboard/New-SOCDashboard.ps1) · [Tests](tests/Test-SOCDashboard.ps1) |
-| 017 / 017A | Alert triage playbooks and authorized PowerShell case analysis | [Playbooks](documentation/Investigation017-SOC-Alert-Triage-Playbook.md) · [Case report](documentation/Investigation017A-EncodedPowerShell-CaseReport.md) |
-| 018 | Deterministic case IDs, severity priorities, review flags, case queue and Markdown reports | [Generator](triage/New-SOCCases.ps1) · [Tests](tests/Test-SOCCases.ps1) |
-| 019 | Open/closed counts, workload, synthetic MTTA and MTTR, timestamp validation | [Metrics generator](reporting/New-SOCMetricsReport.ps1) · [Tests](tests/Test-SOCMetrics.ps1) |
-| 020 | Unified offline SOC interface with case search, filters and input validation | [Dashboard generator](dashboard/New-IntegratedSOCDashboard.ps1) · [15 integration checks](tests/Test-IntegratedSOCDashboard.ps1) |
-
-Earlier exercises also cover Active Directory account changes, privileged-group monitoring, Defender detections, and endpoint investigation. For the complete early-phase writeup, see the [SOC Detection Engineering Report](documentation/SOC-Detection-Engineering-Report.md).
 
 ## Lab Architecture
 

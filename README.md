@@ -74,6 +74,41 @@ flowchart TD
 | Investigation and automation | PowerShell, Event Viewer, CSV-based reporting, SHA-256 integrity references |
 | Presentation | Offline HTML, CSS, JavaScript; editable PowerPoint |
 
+## Complete Investigation Index
+
+The following 21 reports document hands-on Windows security monitoring, defensive detection engineering, authorized lab validation, and synthetic SOC operations.
+### Active Directory and Windows Security
+
+- [001 — AD Security Baseline and Hardening](documentation/Investigation001-AD-Security-Baseline-and-Hardening.md)
+- [002 — AD Account Lifecycle Monitoring](documentation/Investigation002-AD-Account-Lifecycle-Monitoring.md)
+- [003 — Privileged Group Membership Monitoring](documentation/Investigation003-AD-Privileged-Group-Membership-Monitoring.md)
+- [004 — Microsoft Defender Detection and Remediation](documentation/Investigation004-Microsoft-Defender-Detection-and-Remediation.md)
+- [005 — Windows Security Monitoring and Event Correlation](documentation/Investigation005-Windows-Security-Monitoring-and-Event-Correlation.md)
+### Endpoint Monitoring and Authentication
+
+- [006 — Sysmon Process Creation Monitoring](documentation/Investigation006-Sysmon-Process-Creation-Monitoring.md)
+- [007 — PowerShell Execution Monitoring and Process Correlation](documentation/Investigation007-PowerShell-Execution-Monitoring-and-Process-Correlation.md)
+- [008 — Encoded PowerShell Detection](documentation/Investigation008-Encoded-PowerShell-Detection.md)
+- [009 — PowerShell Script Block Logging](documentation/Investigation009-PowerShell-Script-Block-Logging.md)
+- [010 — Windows Failed Logon Monitoring](documentation/Investigation010-Windows-Failed-Logon-Monitoring.md)
+- [011 — Windows Account Lockout Monitoring](documentation/Investigation011-Windows-Account-Lockout-Monitoring.md)
+
+### Detection Engineering and Automated Testing
+
+- [012 — Suspicious PowerShell Detection](documentation/Investigation012-Suspicious-PowerShell-Detection.md)
+- [013 — Risk-Based PowerShell Detection](documentation/Investigation013-Risk-Based-PowerShell-Detection.md)
+- [014 — Automated Risk Scoring Tests](documentation/Investigation014-Automated-Risk-Scoring-Tests.md)
+
+### SOC Operations and Case Management
+
+- [015 — SOC Triage Playbook](documentation/Investigation015-SOC-Triage-Playbook.md)
+- [016 — SOC Dashboard](documentation/Investigation016-SOC-Dashboard.md)
+- [017 — SOC Alert Triage Playbook](documentation/Investigation017-SOC-Alert-Triage-Playbook.md)
+- [017A — Encoded PowerShell Case Report](documentation/Investigation017A-EncodedPowerShell-CaseReport.md)
+- [018 — Automated SOC Case Management](documentation/Investigation018-Automated-SOC-Case-Management.md)
+- [019 — SOC Metrics and Reporting](documentation/Investigation019-SOC-Metrics-and-Reporting.md)
+- [020 — Integrated SOC Operations Dashboard](documentation/Investigation020-Integrated-SOC-Operations-Dashboard.md)
+
 ## Featured investigations
 
 | Investigation | What it demonstrates | Evidence / source |

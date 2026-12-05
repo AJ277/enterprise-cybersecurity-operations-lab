@@ -1,30 +1,30 @@
-\# SOC Case Report — Investigation 017A
+# SOC Case Report — Investigation 017A
 
 
 
-\*\*Case ID:\*\* SOC-017A  
+**Case ID:** SOC-017A
 
-\*\*Case title:\*\* Encoded PowerShell Execution  
+**Case title:** Encoded PowerShell Execution
 
-\*\*Analyst role:\*\* SOC Tier 1  
+**Analyst role:** SOC Tier 1
 
-\*\*Environment:\*\* Enterprise Cybersecurity Operations Lab  
+**Environment:** Enterprise Cybersecurity Operations Lab
 
-\*\*Affected host:\*\* DC01.corp.example.test  
+**Affected host:** DC01.corp.example.test
 
-\*\*Account:\*\* CORP\\Administrator  
+**Account:** CORP\\Administrator
 
-\*\*Event timestamp:\*\* November 21, 2026, 12:15:52 PM (host local time)  
+**Event timestamp:** November 21, 2026, 12:15:52 PM (host local time)
 
-\*\*Initial severity:\*\* Low (illustrative risk score: 30)  
+**Initial severity:** Low (illustrative risk score: 30)
 
-\*\*Final disposition:\*\* Authorized lab activity  
+**Final disposition:** Authorized lab activity
 
-\*\*Escalation required:\*\* No, based on the documented controlled test
+**Escalation required:** No, based on the documented controlled test
 
 
 
-\## 1. Alert Description
+## 1. Alert Description
 
 
 
@@ -40,25 +40,25 @@ The event was identified by a PowerShell detection script examining Sysmon proce
 
 
 
-\## 2. Supporting Evidence
+## 2. Supporting Evidence
 
 
 
-\- \*\*Event source:\*\* Microsoft-Windows-Sysmon/Operational
+- **Event source:** Microsoft-Windows-Sysmon/Operational
 
-\- \*\*Event ID:\*\* 1 — Process Create
+- **Event ID:** 1 — Process Create
 
-\- \*\*Indicator:\*\* `-EncodedCommand`
+- **Indicator:** `-EncodedCommand`
 
-\- \*\*User:\*\* CORP\\Administrator
+- **User:** CORP\\Administrator
 
-\- \*\*Executable:\*\* powershell.exe
+- **Executable:** powershell.exe
 
-\- \*\*Detection report:\*\* Investigation008-EncodedPowerShell.csv
+- **Sanitized Sysmon evidence:** `Encoded-PowerShell-Evidence.csv` (retained locally on DC01 under `C:\ITLab\Investigation008\`; see Investigation 008).
 
-\- \*\*Detection script:\*\* Detect-EncodedPowerShell.ps1
+- **Related detection implementation:** `detections/Detect-SuspiciousPowerShell.ps1` (Investigation 012; not independently established as the script that generated the original event).
 
-\- \*\*Risk-scoring reference:\*\* Investigation013-RiskScores.csv
+- **Risk-scoring evidence:** `PowerShell-Risk-Scoring-Evidence.csv` (retained locally on DC01 under `C:\ITLab\Investigation013\`; the matching event has an illustrative score of 30 and Low severity).
 
 
 
@@ -66,27 +66,27 @@ The original investigation confirmed that the command was generated intentionall
 
 
 
-\## 3. Investigation Procedure
+## 3. Investigation Procedure
 
 
 
-1\. Reviewed the recorded Sysmon process creation event.
+1. Reviewed the recorded Sysmon process creation event.
 
-2\. Confirmed the PowerShell executable and encoded-command argument.
+2. Confirmed the PowerShell executable and encoded-command argument.
 
-3\. Identified the account responsible for execution.
+3. Identified the account responsible for execution.
 
-4\. Reviewed the original controlled test instructions.
+4. Reviewed the available detection engineering documentation describing authorized laboratory testing.
 
-5\. Confirmed that the encoded command represented the harmless `Get-Date` test.
+5. Confirmed that the available evidence did not independently establish the encoded payload contents.
 
-6\. Examined the automated detection output and risk classification.
+6. Examined the automated detection output and risk classification.
 
-7\. Determined the final analyst disposition.
+7. Determined the final analyst disposition.
 
 
 
-\## 4. Findings
+## 4. Findings
 
 
 
@@ -102,13 +102,13 @@ The reviewed event did not establish unauthorized execution, malicious payload a
 
 
 
-\## 5. Severity Assessment
+## 5. Severity Assessment
 
 
 
-\*\*Initial risk score:\*\* 30  
+**Initial risk score:** 30
 
-\*\*Automated severity:\*\* Low
+**Automated severity:** Low
 
 
 
@@ -124,11 +124,11 @@ The final incident disposition was determined through analyst review rather than
 
 
 
-\## 6. Analyst Disposition
+## 6. Analyst Disposition
 
 
 
-\*\*Authorized lab activity — Closed\*\*
+**Authorized lab activity — Closed**
 
 
 
@@ -140,23 +140,23 @@ No containment action or escalation was necessary for this documented test.
 
 
 
-\## 7. Recommendations
+## 7. Recommendations
 
 
 
-\- Continue monitoring encoded PowerShell execution.
+- Continue monitoring encoded PowerShell execution.
 
-\- Review account context and parent processes when new matches occur.
+- Review account context and parent processes when new matches occur.
 
-\- Correlate Sysmon and PowerShell logs when sufficient evidence is available.
+- Correlate Sysmon and PowerShell logs when sufficient evidence is available.
 
-\- Distinguish authorized administrative tests from unexpected behavior.
+- Distinguish authorized administrative tests from unexpected behavior.
 
-\- Retain original investigation evidence within the private laboratory.
+- Retain original investigation evidence within the private laboratory.
 
 
 
-\## 8. Evidence Handling
+## 8. Evidence Handling
 
 
 
@@ -172,7 +172,7 @@ The recorded event timestamp, indicator, and analyst conclusion are retained for
 
 
 
-\## 9. Closure Summary
+## 9. Closure Summary
 
 
 

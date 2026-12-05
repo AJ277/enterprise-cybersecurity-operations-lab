@@ -96,6 +96,21 @@ The custom audit GPO was configured with Success and Failure for Credential Vali
 
 These event IDs are monitoring use cases; their occurrence during this exercise was **not** established by the provided evidence.
 
+### Security Control Validation Summary
+
+The following table consolidates the configuration changes and validation evidence documented in this investigation. Results reflect the observed state of the isolated DC01 laboratory at verification time.
+
+| Security control | Validation method | Documented result |
+|---|---|---|
+| Domain controller health | `dcdiag /test:Advertising /test:Services /test:SysVolCheck` | Connectivity, Advertising, SysVolCheck, and Services passed. |
+| Domain password policy | `Get-ADDefaultDomainPasswordPolicy` | Minimum password length 14, history 24, lockout threshold 10, and 15-minute lockout duration and observation window confirmed. |
+| Authentication auditing | `auditpol /get` | Credential Validation, Kerberos Authentication Service, Kerberos Service Ticket Operations, and Logon verified with Success and Failure auditing. |
+| Computer account auditing | `auditpol /get` | Computer Account Management verified with Success and Failure auditing. |
+| GPO configuration | GPO creation and organizational unit linkage | Dedicated Domain Controller Auditing GPO created and linked to the Domain Controllers OU; persistence after subsequent refreshes was not tested. |
+| Evidence integrity | SHA-256 hashes of policy exports | Before-and-after password and audit policy exports recorded with integrity reference hashes. |
+
+These checks demonstrate targeted configuration hardening and validation. They do not establish comprehensive Active Directory security compliance, continuous GPO enforcement, or production monitoring effectiveness.
+
 ## 5. Evidence Preservation and Integrity
 
 Raw exports are retained locally on DC01 under `C:\ITLab\Investigation001\` and should not be committed to the public repository. The Default Domain Policy was backed up prior to modification using `Backup-GPO`, and a before/after policy export was produced using `Export-Clixml`. The original and updated advanced audit policy was exported using `auditpol /backup`.

@@ -8,7 +8,9 @@
 
 ## At a glance
 
-This hands-on cybersecurity portfolio demonstrates the transition from **Windows security telemetry** to **detections**, **analyst decisions**, **case management**, and **management reporting**. I configured monitoring in an isolated Windows Server environment, developed PowerShell detection and reporting scripts, validated controlled scenarios, and built an integrated offline SOC dashboard.
+This hands-on cybersecurity portfolio demonstrates practical experience in Windows security administration, Active Directory hardening, security event monitoring, threat detection, incident investigation, and PowerShell automation. Using an isolated Windows Server 2025 lab environment, I configured security controls, investigated Windows Security and Sysmon events, developed PowerShell detection scripts, and validated security monitoring through controlled testing.
+
+The project also demonstrates SOC operations through automated risk scoring, alert triage, case management, and an integrated offline dashboard. Actual lab observations are documented separately from synthetic SOC datasets, ensuring that detection findings, test results, and simulated performance metrics are accurately represented.
 
 | Demonstrated result | Validated example |
 |---|---:|

@@ -23,6 +23,18 @@ The project also demonstrates SOC operations through automated risk scoring, ale
 
 [**View dashboard source**](dashboard/New-IntegratedSOCDashboard.ps1) · [**Review SOC case playbooks**](documentation/Investigation017-SOC-Alert-Triage-Playbook.md) · [**Review tests**](tests/Test-IntegratedSOCDashboard.ps1) · [**Download the project presentation**](portfolio/Enterprise_Cybersecurity_Operations_Lab_Portfolio.pptx)
 
+## Hands-On Security Investigations
+
+The following investigations highlight practical security administration, threat detection, and incident analysis performed in an isolated Windows Server 2025 lab environment.
+
+| Investigation | Technical skills demonstrated | Documentation |
+|---|---|---|
+| **001 - Active Directory Security Baseline and Hardening** | Active Directory security configuration, password policies, account lockout controls, and baseline validation. | [View Investigation 001](documentation/Investigation001-AD-Security-Baseline-and-Hardening.md) |
+| **008 - Encoded PowerShell Detection** | Analysis of suspicious PowerShell execution, endpoint telemetry, and security event correlation during authorized testing. | [View Investigation 008](documentation/Investigation008-Encoded-PowerShell-Detection.md) |
+| **017A - Encoded PowerShell Case Report** | SOC investigation documentation, evidence interpretation, and assessment of suspicious PowerShell activity. | [View Investigation 017A](documentation/Investigation017A-EncodedPowerShell-CaseReport.md) |
+
+These investigations provide examples of hands-on technical work relevant to SOC Analyst, Cybersecurity Analyst, and Information System Security Officer (ISSO) responsibilities.
+
 ## Integrated SOC dashboard — Investigation 020
 
 The integrated dashboard is generated locally as a standalone HTML file. It consolidates the **case queue from Investigation 018**, **simulated lifecycle metrics from Investigation 019**, and the **synthetic findings originally used for Investigation 016**.

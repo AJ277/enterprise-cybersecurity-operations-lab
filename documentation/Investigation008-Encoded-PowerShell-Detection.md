@@ -85,6 +85,62 @@ The investigation used read-only PowerShell queries against existing Sysmon Oper
 
 The export retained the process and parent executable basenames, PIDs, event time and ID, and Boolean indicator/correlation fields. The exported data did **not** include the encoded command, full command lines, username, or complete Process GUIDs.
 
+### Read-only Sysmon detection and correlation example
+
+The following PowerShell example illustrates how to retrieve Sysmon Event ID 1 records and correlate encoded PowerShell activity with its parent process. It is a reproducible example based on the documented investigation methodology, **not a verbatim record of the commands originally executed**.
+
+```powershell
+# Query existing Sysmon process-creation events in the documented time window
+$Events = @(Get-WinEvent -FilterHashtable @{
+    LogName   = 'Microsoft-Windows-Sysmon/Operational'
+    Id        = 1
+    StartTime = [datetime]'2026-11-21T12:00:00'
+    EndTime   = [datetime]'2026-11-21T12:30:00'
+})
+
+# Extract relevant event fields for correlation
+$Records = @(
+    foreach ($Event in $Events) {
+        [xml]$Xml = $Event.ToXml()
+        $Fields = @{}
+
+        foreach ($Data in $Xml.Event.EventData.Data) {
+            $Fields[$Data.Name] = $Data.'#text'
+        }
+
+        [PSCustomObject]@{
+            TimeCreated       = $Event.TimeCreated
+            Image             = [string]$Fields['Image']
+            CommandLine       = [string]$Fields['CommandLine']
+            ProcessGuid       = [string]$Fields['ProcessGuid']
+            ParentProcessGuid = [string]$Fields['ParentProcessGuid']
+        }
+    }
+)
+
+# Locate encoded PowerShell activity
+$Matches = @($Records | Where-Object {
+    $_.Image -match '(?i)\\(?:powershell|pwsh)\.exe$' -and
+    $_.CommandLine -match '(?i)(?:^|\s)-(?:EncodedCommand|enc)(?=\s|$)'
+})
+
+# Match the child's ParentProcessGuid to the parent's ProcessGuid
+foreach ($Child in $Matches) {
+    $Parents = @($Records | Where-Object {
+        $_.ProcessGuid -eq $Child.ParentProcessGuid
+    })
+
+    [PSCustomObject]@{
+        TimeCreated       = $Child.TimeCreated
+        EncodedIndicator  = $true
+        ParentGuidMatches = ($Parents.Count -eq 1)
+        Classification    = 'Requires analyst review'
+    }
+}
+...
+
+**Evidence handling:** The example reads existing event records and does not execute encoded commands. Full command lines and Process GUIDs are processed in memory but omitted from the displayed results. A `False` parent match can indicate that the parent event was not available in the queried time window; it does not independently establish that the recorded relationship is invalid. Results depend on the Sysmon events still being available locally.
+
 ### Sanitized evidence export example
 
 ```powershell
